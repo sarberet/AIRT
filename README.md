@@ -18,11 +18,26 @@ The peer-review Docker package is inference-only and does not provide training c
 
 ## To evaluate
 
-From the extracted peer-review package, load the image and start the container. For
-example, in Windows PowerShell:
+Clone this repository with Git LFS installed, then fetch the image parts and
+reassemble the archive in Windows PowerShell:
 
 ```powershell
-docker load -i .\dl_rtp_image_1.0.0_20260501.tar.gz
+git lfs pull
+$parts = @(Get-ChildItem .\container_parts\dl_rtp_image_1.0.0_20260501.tar.gz.part* | Sort-Object Name)
+if ($parts.Count -ne 4 -or ($parts | Where-Object { $_.Length -lt 1000000 }).Count -gt 0) {
+  throw "Image parts are missing; install Git LFS and run git lfs pull."
+}
+$archivePath = ".\dl_rtp_image_1.0.0_20260501.tar.gz"
+$archiveStream = [System.IO.File]::Create($archivePath)
+try {
+  foreach ($part in $parts) {
+    $sourceStream = [System.IO.File]::OpenRead($part.FullName)
+    try { $sourceStream.CopyTo($archiveStream) } finally { $sourceStream.Dispose() }
+  }
+} finally {
+  $archiveStream.Dispose()
+}
+docker load -i $archivePath
 New-Item -ItemType Directory -Force -Path .\smoke_test\output | Out-Null
 docker run `
   --gpus all `
@@ -50,7 +65,8 @@ package for other input modes, batch processing, and platform-specific instructi
 ### Prerequisites
 
 - Docker with NVIDIA GPU support and a compatible NVIDIA driver.
-- The peer-review package containing the Docker image and smoke-test data.
+- Git LFS to download the container image parts.
+- This repository's container image and smoke-test data.
 
 ### Getting Help
 
