@@ -11,7 +11,7 @@ plans from CT images and structure contours, including leaf sequencing.
 
 GPL License
 
-See [LICENSE 1.txt](LICENSE%201.txt) for the complete license text.
+See [LICENSE](LICENSE) for the complete license text.
 
 ## Terms of Use
 
@@ -23,7 +23,7 @@ By contributing to this project, you agree that your contributions will be licen
 
 The peer-review package provides an inference-only Docker container. The source
 repository and training code are not planned for distribution. See
-[SETUP 2.md](SETUP%202.md) for setup instructions.
+[SETUP.md](SETUP.md) for setup instructions.
 
 ## Contributor Agreement
 
@@ -41,8 +41,8 @@ By contributing to this project, you certify that:
 
 For questions, issues, or discussions about this project:
 
-* **Email**: Contact the project maintainers listed in [MAINTAINERS 2 2.md](MAINTAINERS%202%202.md)
-* **Documentation**: Refer to [README 2.md](README%202.md) and [SETUP 2.md](SETUP%202.md)
+* **Email**: Contact the project maintainers listed in [MAINTAINERS.md](MAINTAINERS.md)
+* **Documentation**: Refer to [README.md](README.md) and [SETUP.md](SETUP.md)
 
 ## Code of Conduct
 
@@ -50,7 +50,7 @@ We are committed to providing a welcoming and inclusive environment for all cont
 
 ## Security Vulnerabilities
 
-If you discover a security vulnerability, please do **NOT** open a public issue. Instead, contact the project maintainers directly as described in [SECURITY 1 2.md](SECURITY%201%202.md) so we can address it promptly and responsibly.
+If you discover a security vulnerability, please do **NOT** open a public issue. Instead, contact the project maintainers directly as described in [SECURITY.md](SECURITY.md) so we can address it promptly and responsibly.
 
 ## Thank You
 

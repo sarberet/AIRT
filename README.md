@@ -58,7 +58,7 @@ package for other input modes, batch processing, and platform-specific instructi
 
 ## License
 
-This software is licensed under the GNU GENERAL PUBLIC LICENSE, Version 3, 29 June 2007 license. See [LICENSE 1.txt](LICENSE%201.txt).
+This software is licensed under the GNU GENERAL PUBLIC LICENSE, Version 3, 29 June 2007. See [LICENSE](LICENSE).
 
 ## Acknowledgments
 
